@@ -95,15 +95,22 @@
 
     /* Flowers & Notes */
     .flower-layout {
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center;
-      margin-top: 16px;
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+      margin-top: 18px;
     }
     .note-col { display: grid; gap: 10px; }
     .note {
       background: #fff; color: #1d2238; padding: 12px; border-radius: 12px;
       font-size: 0.9rem; text-align: left;
+      box-shadow: 0 8px 20px rgba(0,0,0,.22);
     }
-    .bouquet { font-size: 4.5rem; padding: 0 10px; }
+    .bouquet-wrap {
+      display: grid; place-items: center; padding: 6px;
+      filter: drop-shadow(0 16px 28px rgba(155, 89, 255, 0.35));
+    }
+    .bouquet-svg {
+      width: min(260px, 72vw); height: auto;
+    }
 
     /* Song */
     .player {
@@ -111,25 +118,25 @@
       padding: 20px; border-radius: 18px;
     }
     .player audio, .player video { width: 100%; margin-top: 12px; border-radius: 12px; }
-    @media (max-width: 640px) { .flower-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .flower-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <!-- 1. Chat Teaser -->
   <section id="chat" class="screen active">
     <div class="chat-box">
-      <div class="bubble">Hello my babyyyy</div>
-      <div class="bubble">Happy New Year po</div>
+      <div class="bubble">Hello my bebiiiii</div>
+      <div class="bubble">Happy New Year to my one and only girlfriend</div>
       <div class="bubble">I have something for you</div>
-      <div class="bubble">I love uuuu!</div>
+      <div class="bubble">I love you bebii!</div>
       <button class="gift-btn" onclick="go('intro')">🎁 Open your gift</button>
     </div>
   </section>
 
   <!-- 2. Envelope Intro -->
   <section id="intro" class="screen">
-    <p class="script" style="font-size:1.8rem;">happy new year, love!</p>
-    <div class="envelope" onclick="go('hub')"><strong>Tap to open!</strong></div>
+    <p class="script" style="font-size:1.8rem;">happy new year, bebiii</p>
+    <div class="envelope" onclick="go('hub')"><strong>Tap to open</strong></div>
   </section>
 
   <!-- 3. Main Hub -->
@@ -149,8 +156,8 @@
   <section id="letter" class="screen">
     <h2 class="script">A letter for you</h2>
     <div class="parchment">
-      <p>Happy New Year, my love!</p><br />
-      <p>Thank you for being part of my year and making ordinary days feel special. Here's to 2027—more laughs, more trips, and more us.</p><br />
+      <p>Happy New Year, my bebiii!</p><br />
+      <p>Thank you for being part of my year and making ordinary days feel special. Here's to 2027 bebii more kiss and hugs, more memories,more first try to break, and more bonding and lablab for both of us. i love you so much bebiiii.</p><br />
       <p class="script">With all my love, ♡</p>
     </div>
     <button class="btn" onclick="go('hub')">← Back</button>
@@ -168,15 +175,43 @@
     <h2 class="script">New year flowers for you</h2>
     <div class="flower-layout">
       <div class="note-col">
-        <div class="note">Kahit pagod ang araw ko, napapangiti mo pa rin ako.</div>
-        <div class="note">Anuman ang dala ng bagong taon, sana tayo pa rin ang pipiliin natin.</div>
-        <div class="note">Dahil sa'yo, mas makulay ang buhay ko.</div>
+        <div class="note">Another year, still you.</div>
+        <div class="note">Everything is better when it's us.</div>
+        <div class="note">Still choosing you, every single day.</div>
       </div>
-      <div class="bouquet">💐</div>
+      <div class="bouquet-wrap" aria-label="Large purple wildflower bouquet">
+        <svg class="bouquet-svg" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+          <path d="M140 165 L95 276 M140 165 L120 282 M140 165 L140 286 M140 165 L160 282 M140 165 L186 276" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="196" rx="22" ry="9" transform="rotate(-38 82 196)" fill="#3b825f"/>
+          <ellipse cx="198" cy="194" rx="24" ry="9" transform="rotate(36 198 194)" fill="#3b825f"/>
+          <ellipse cx="105" cy="222" rx="18" ry="8" transform="rotate(-24 105 222)" fill="#4c9a72"/>
+          <ellipse cx="176" cy="220" rx="18" ry="8" transform="rotate(25 176 220)" fill="#4c9a72"/>
+          <g fill="#b794f4">
+            <circle cx="52" cy="134" r="7"/><circle cx="58" cy="121" r="7"/><circle cx="66" cy="109" r="6"/><circle cx="75" cy="98" r="5"/>
+            <circle cx="228" cy="132" r="7"/><circle cx="222" cy="118" r="7"/><circle cx="213" cy="106" r="6"/><circle cx="204" cy="95" r="5"/>
+          </g>
+          <g fill="#7c3aed">
+            <circle cx="76" cy="148" r="24"/><circle cx="204" cy="146" r="24"/><circle cx="140" cy="76" r="26"/><circle cx="102" cy="104" r="22"/><circle cx="178" cy="102" r="22"/>
+          </g>
+          <g fill="#9f7aea">
+            <circle cx="94" cy="154" r="22"/><circle cx="186" cy="152" r="22"/><circle cx="140" cy="114" r="25"/><circle cx="118" cy="134" r="20"/><circle cx="162" cy="134" r="20"/>
+          </g>
+          <g fill="#d6bcfa">
+            <circle cx="140" cy="148" r="17"/><circle cx="112" cy="166" r="15"/><circle cx="168" cy="165" r="15"/><circle cx="140" cy="92" r="14"/>
+          </g>
+          <g fill="#fef08a">
+            <circle cx="140" cy="148" r="5"/><circle cx="140" cy="114" r="5"/><circle cx="94" cy="154" r="4"/><circle cx="186" cy="152" r="4"/><circle cx="112" cy="166" r="4"/><circle cx="168" cy="165" r="4"/>
+          </g>
+          <polygon points="82,175 198,175 174,244 106,244" fill="#f3e8ff" opacity="0.92"/>
+          <path d="M108 188 Q140 202 172 188" fill="none" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="140" cy="195" r="8" fill="#a855f7"/>
+          <path d="M136 201 L122 226 M144 201 L158 226" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="note-col">
-        <div class="note">Gusto kitang alagaan habang tumatagal.</div>
-        <div class="note">Pati maliliit na sandali kasama ka, mahalaga sa akin.</div>
-        <div class="note">Makinig lang kita, gumagaan na ang lahat.</div>
+        <div class="note">My favorite place is still with you.</div>
+        <div class="note">More days, more memories with us.</div>
+        <div class="note">Grateful for another year of us, bebiii.</div>
       </div>
     </div>
     <button class="btn" onclick="go('hub')">← Back</button>
@@ -187,7 +222,6 @@
     <h2 class="script">Our song for the new year</h2>
     <div class="player">
       <p>MADE JUST FOR YOU ♡</p>
-      <!-- Replace with your own audio/video files -->
       <audio controls src="our-song.mp3"></audio>
       <video controls src="our-clip.mp4"></video>
     </div>
@@ -196,14 +230,25 @@
 
   <script>
     const memories = [
-      "Memory no. 1", "Memory no. 2", "Memory no. 3", "Memory no. 4", "Memory no. 5",
-      "Memory no. 6", "Memory no. 7", "Memory no. 8", "Memory no. 9", "Memory no. 10"
+      { src: "IMG_20260130_162256.jpg", label: "Jan 30: Leaning into the year with you" },
+      { src: "IMG_20260213_160456.jpg", label: "Feb 13: Pre-Valentine campus smiles" },
+      { src: "IMG_20260608_114158.jpg", label: "Jun 8: Samgyup date & full plates" },
+      { src: "IMG_20260629_174414.jpg", label: "Jun 29: Roadside breeze & golden hour" },
+      { src: "IMG_20261130_125523.jpg", label: "Nov 30: Helmeted coastal ride together" },
+      { src: "IMG_20261227_194300_279.jpg", label: "Dec 27: Cheek kiss back to me" },
+      { src: "IMG_20261227_194300_803.jpg", label: "Dec 27: Cheek kiss from me" },
+      { src: "IMG_20261229_105612_165.jpg", label: "Dec 29: Warm bowls & year-end catch-up" },
+      { src: "Messenger_creation_3A7B6F87-184F-4B5E-801A-A4E1C8866C62.jpeg", label: "Glasses on, still my favorite view" },
+      { src: "Messenger_creation_4A274D38-99C7-4B21-BC60-48BA9F90A587.jpeg", label: "Quick food stop, full heart" },
+      { src: "Messenger_creation_D229DABA-C588-45B5-8E2A-21D6D8B63203.png", label: "Quiet sunset walk together" },
+      { src: "Screenshot_20260405_203611.jpg", label: "Apr 5: Shy laugh & silly faces" },
+      { src: "image.jpg", label: "May 7: Life4Cuts photobooth strips" }
     ];
     const grid = document.getElementById("polaroidGrid");
-    memories.forEach((label, i) => {
+    memories.forEach(item => {
       const card = document.createElement("div");
       card.className = "polaroid";
-      card.innerHTML = `<img src="mem-${i + 1}.jpg" alt="${label}" /><p>${label}</p>`;
+      card.innerHTML = `<img src="${item.src}" alt="${item.label}" /><p>${item.label}</p>`;
       grid.appendChild(card);
     });
 
