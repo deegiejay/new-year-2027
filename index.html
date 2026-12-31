@@ -6,17 +6,23 @@
   <title>Happy New Year 2027</title>
   <style>
     :root {
-      --bg: #0b1026;
+      --bg: #140924;
+      --bg-mid: #2d1457;
       --gold: #f5d37a;
-      --crimson: #c62828;
-      --card: rgba(255, 255, 255, 0.08);
+      --plum: #6d28d9;
+      --orchid: #c084fc;
+      --card: rgba(216, 180, 254, 0.11);
+      --border: rgba(233, 213, 255, 0.24);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #1b2559, var(--bg) 70%);
-      color: #fff;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(192, 132, 252, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.34), transparent 50%),
+        radial-gradient(circle at top, var(--bg-mid), var(--bg) 75%);
+      color: #faf5ff;
       display: grid;
       place-items: center;
       overflow-x: hidden;
@@ -28,18 +34,20 @@
 
     /* Chat teaser */
     .chat-box {
-      max-width: 380px; margin: 0 auto; background: #fff; color: #111;
+      max-width: 380px; margin: 0 auto; background: #faf5ff; color: #1e1035;
       border-radius: 24px; padding: 20px; text-align: left;
-      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      box-shadow: 0 20px 50px rgba(15, 5, 35, 0.55);
+      border: 1px solid rgba(168, 85, 247, 0.25);
     }
     .bubble {
-      background: #f1f3f6; padding: 10px 14px; border-radius: 16px;
+      background: #ede9fe; padding: 10px 14px; border-radius: 16px;
       margin-bottom: 8px; width: fit-content; font-size: 0.95rem;
     }
     .gift-btn {
       width: 100%; margin-top: 10px; border: 0; border-radius: 16px;
       padding: 18px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
-      background: linear-gradient(135deg, #ff4fa3, #ff85c0); color: #fff;
+      background: linear-gradient(135deg, #9333ea, #d946ef); color: #fff;
+      box-shadow: 0 10px 24px rgba(147, 51, 234, 0.4);
     }
 
     /* Headings & buttons */
@@ -47,38 +55,44 @@
     h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 8px 0; }
     .year { font-size: 3rem; font-weight: 800; color: var(--gold); letter-spacing: 6px; margin-bottom: 24px; }
     .btn {
-      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12);
-      color: #fff; padding: 10px 18px; border-radius: 999px; cursor: pointer; margin-top: 18px;
+      border: 1px solid var(--border); background: rgba(139, 92, 246, 0.22);
+      color: #faf5ff; padding: 10px 18px; border-radius: 999px; cursor: pointer; margin-top: 18px;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
+    .btn:hover { background: rgba(168, 85, 247, 0.36); transform: translateY(-1px); }
 
     /* Envelope */
     .envelope {
-      width: 260px; height: 165px; margin: 28px auto; background: var(--crimson);
+      width: 260px; height: 165px; margin: 28px auto; background: #6b21a8;
       border-radius: 10px; position: relative; cursor: pointer;
-      box-shadow: 0 18px 40px rgba(0,0,0,.45); display: grid; place-items: center;
+      box-shadow: 0 18px 40px rgba(18, 5, 42, 0.6); display: grid; place-items: center;
+      border: 1px solid rgba(233, 213, 255, 0.35);
     }
     .envelope::before {
       content: ""; position: absolute; inset: 0;
       clip-path: polygon(0 0, 50% 58%, 100% 0);
-      background: #e53935;
+      background: #9333ea;
     }
+    .envelope strong { position: relative; z-index: 1; color: #f3e8ff; }
 
     /* Hub */
     .hub-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px;
     }
     .tile {
-      background: var(--card); border: 1px solid rgba(255,255,255,.16);
-      border-radius: 18px; padding: 18px 12px; cursor: pointer; transition: transform .2s;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 12px; cursor: pointer; transition: transform .2s, background .2s;
+      backdrop-filter: blur(8px);
     }
-    .tile:hover { transform: translateY(-4px); }
+    .tile:hover { transform: translateY(-4px); background: rgba(192, 132, 252, 0.2); }
     .tile span { display: block; font-size: 2rem; margin-bottom: 8px; }
 
     /* Letter */
     .parchment {
-      background: #f4e7c5; color: #2d2216; max-width: 520px; margin: 18px auto;
-      padding: 28px; border-radius: 10px; line-height: 1.7;
-      box-shadow: 0 16px 40px rgba(0,0,0,.4);
+      background: #f5efff; color: #261447; max-width: 520px; margin: 18px auto;
+      padding: 28px; border-radius: 14px; line-height: 1.7;
+      box-shadow: 0 16px 40px rgba(15, 5, 35, 0.48);
+      border: 1px solid rgba(126, 34, 206, 0.22);
     }
 
     /* Memories */
@@ -87,10 +101,10 @@
       gap: 14px; margin-top: 16px;
     }
     .polaroid {
-      background: #fff; color: #222; padding: 8px 8px 22px; border-radius: 4px;
-      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+      background: #faf5ff; color: #22133d; padding: 8px 8px 22px; border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(15, 5, 35, 0.45);
     }
-    .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #ddd; }
+    .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #e9d5ff; }
     .polaroid p { font-size: 0.8rem; margin-top: 6px; font-family: Georgia, serif; font-style: italic; }
 
     /* Flowers & Notes */
@@ -100,24 +114,35 @@
     }
     .note-col { display: grid; gap: 10px; }
     .note {
-      background: #fff; color: #1d2238; padding: 12px; border-radius: 12px;
+      background: #f5efff; color: #241242; padding: 12px; border-radius: 12px;
       font-size: 0.9rem; text-align: left;
-      box-shadow: 0 8px 20px rgba(0,0,0,.22);
+      box-shadow: 0 8px 20px rgba(15, 5, 35, 0.35);
+      border-left: 4px solid #a855f7;
     }
     .bouquet-wrap {
       display: grid; place-items: center; padding: 6px;
-      filter: drop-shadow(0 16px 28px rgba(155, 89, 255, 0.35));
+      filter: drop-shadow(0 18px 34px rgba(192, 132, 252, 0.42));
     }
     .bouquet-svg {
-      width: min(260px, 72vw); height: auto;
+      width: min(290px, 78vw); height: auto;
+    }
+    .flower-actions {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
     }
 
     /* Song */
     .player {
       max-width: 420px; margin: 18px auto; background: var(--card);
-      padding: 20px; border-radius: 18px;
+      padding: 20px; border-radius: 18px; border: 1px solid var(--border);
     }
-    .player audio, .player video { width: 100%; margin-top: 12px; border-radius: 12px; }
+    .player-badge {
+      letter-spacing: 2px; font-size: 0.8rem; color: var(--gold); margin-bottom: 10px;
+    }
+    .spotify-link {
+      display: inline-block; text-decoration: none; margin-top: 12px;
+      background: #1db954; color: #08130c; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px;
+    }
     @media (max-width: 680px) { .flower-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -141,13 +166,13 @@
 
   <!-- 3. Main Hub -->
   <section id="hub" class="screen">
-    <p style="letter-spacing:2px;font-size:.8rem;opacity:.8;">WELCOMING 2027 WITH YOU</p>
+    <p style="letter-spacing:2px;font-size:.8rem;opacity:.85;">WELCOMING 2027 WITH YOU</p>
     <h1 class="script">Happy New Year, baby!</h1>
     <div class="year">2027</div>
     <div class="hub-grid">
       <div class="tile" onclick="go('letter')"><span>✉️</span>My Letter</div>
       <div class="tile" onclick="go('memories')"><span>📸</span>Memories</div>
-      <div class="tile" onclick="go('flowers')"><span>💐</span>Flower</div>
+      <div class="tile" onclick="go('flowers')"><span>🪻</span>Flower</div>
       <div class="tile" onclick="go('song')"><span>🎵</span>Our Song</div>
     </div>
   </section>
@@ -179,34 +204,8 @@
         <div class="note">Everything is better when it's us.</div>
         <div class="note">Still choosing you, every single day.</div>
       </div>
-      <div class="bouquet-wrap" aria-label="Large purple wildflower bouquet">
-        <svg class="bouquet-svg" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
-          <path d="M140 165 L95 276 M140 165 L120 282 M140 165 L140 286 M140 165 L160 282 M140 165 L186 276" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="82" cy="196" rx="22" ry="9" transform="rotate(-38 82 196)" fill="#3b825f"/>
-          <ellipse cx="198" cy="194" rx="24" ry="9" transform="rotate(36 198 194)" fill="#3b825f"/>
-          <ellipse cx="105" cy="222" rx="18" ry="8" transform="rotate(-24 105 222)" fill="#4c9a72"/>
-          <ellipse cx="176" cy="220" rx="18" ry="8" transform="rotate(25 176 220)" fill="#4c9a72"/>
-          <g fill="#b794f4">
-            <circle cx="52" cy="134" r="7"/><circle cx="58" cy="121" r="7"/><circle cx="66" cy="109" r="6"/><circle cx="75" cy="98" r="5"/>
-            <circle cx="228" cy="132" r="7"/><circle cx="222" cy="118" r="7"/><circle cx="213" cy="106" r="6"/><circle cx="204" cy="95" r="5"/>
-          </g>
-          <g fill="#7c3aed">
-            <circle cx="76" cy="148" r="24"/><circle cx="204" cy="146" r="24"/><circle cx="140" cy="76" r="26"/><circle cx="102" cy="104" r="22"/><circle cx="178" cy="102" r="22"/>
-          </g>
-          <g fill="#9f7aea">
-            <circle cx="94" cy="154" r="22"/><circle cx="186" cy="152" r="22"/><circle cx="140" cy="114" r="25"/><circle cx="118" cy="134" r="20"/><circle cx="162" cy="134" r="20"/>
-          </g>
-          <g fill="#d6bcfa">
-            <circle cx="140" cy="148" r="17"/><circle cx="112" cy="166" r="15"/><circle cx="168" cy="165" r="15"/><circle cx="140" cy="92" r="14"/>
-          </g>
-          <g fill="#fef08a">
-            <circle cx="140" cy="148" r="5"/><circle cx="140" cy="114" r="5"/><circle cx="94" cy="154" r="4"/><circle cx="186" cy="152" r="4"/><circle cx="112" cy="166" r="4"/><circle cx="168" cy="165" r="4"/>
-          </g>
-          <polygon points="82,175 198,175 174,244 106,244" fill="#f3e8ff" opacity="0.92"/>
-          <path d="M108 188 Q140 202 172 188" fill="none" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="140" cy="195" r="8" fill="#a855f7"/>
-          <path d="M136 201 L122 226 M144 201 L158 226" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
-        </svg>
+      <div class="bouquet-wrap" aria-label="Random purple wildflower bouquet">
+        <svg id="purpleBouquet" class="bouquet-svg" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
       <div class="note-col">
         <div class="note">My favorite place is still with you.</div>
@@ -214,16 +213,34 @@
         <div class="note">Grateful for another year of us, bebiii.</div>
       </div>
     </div>
-    <button class="btn" onclick="go('hub')">← Back</button>
+    <div class="flower-actions">
+      <button class="btn" type="button" onclick="renderRandomPurpleBouquet()">🪻 Shuffle Flowers</button>
+      <button class="btn" type="button" onclick="go('hub')">← Back</button>
+    </div>
   </section>
 
   <!-- 7. Song -->
   <section id="song" class="screen">
     <h2 class="script">Our song for the new year</h2>
     <div class="player">
-      <p>MADE JUST FOR YOU ♡</p>
-      <audio controls src="our-song.mp3"></audio>
-      <video controls src="our-clip.mp4"></video>
+      <p class="player-badge">MADE JUST FOR YOU ♡</p>
+      <p style="font-size:1.15rem;font-weight:700;margin-top:6px;">blue</p>
+      <p style="font-size:.9rem;opacity:.85;margin-bottom:14px;">yung kai</p>
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?utm_source=generator"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+      <a
+        href="https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG?si=iW2Ft6EuRRi1QfrQk9BgWw&utm_source=copy-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="spotify-link"
+      >Open in Spotify</a>
     </div>
     <button class="btn" onclick="go('hub')">← Back</button>
   </section>
@@ -252,10 +269,105 @@
       grid.appendChild(card);
     });
 
+    const PURPLE_PALETTE = [
+      "#4c1d95", "#5b21b6", "#6d28d9", "#7c3aed",
+      "#8b5cf6", "#9333ea", "#a855f7", "#c084fc",
+      "#d8b4fe", "#e9d5ff", "#a21caf", "#c026d3"
+    ];
+
+    function pickPurple(exclude) {
+      const pool = PURPLE_PALETTE.filter(c => c !== exclude);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function drawPetalBloom(cx, cy, r, petals, color, coreColor, rot) {
+      let markup = `<g transform="translate(${cx} ${cy}) rotate(${rot})">`;
+      for (let i = 0; i < petals; i++) {
+        const angle = (360 / petals) * i;
+        markup += `<ellipse cx="0" cy="${-r * 0.52}" rx="${r * 0.36}" ry="${r * 0.58}" transform="rotate(${angle})" fill="${color}" opacity="0.95"/>`;
+      }
+      markup += `<circle cx="0" cy="0" r="${Math.max(3, r * 0.22)}" fill="${coreColor}"/></g>`;
+      return markup;
+    }
+
+    function drawLavenderSpike(x, y, angle, color) {
+      let markup = `<g transform="translate(${x} ${y}) rotate(${angle})">`;
+      markup += `<line x1="0" y1="0" x2="0" y2="54" stroke="#3f6f58" stroke-width="3" stroke-linecap="round"/>`;
+      for (let i = 0; i < 6; i++) {
+        const py = -i * 8;
+        const size = 6.5 - i * 0.5;
+        markup += `<circle cx="-5" cy="${py}" r="${size}" fill="${color}"/>`;
+        markup += `<circle cx="5" cy="${py}" r="${size}" fill="${color}"/>`;
+      }
+      markup += `<circle cx="0" cy="${-48}" r="5" fill="${color}"/></g>`;
+      return markup;
+    }
+
+    function renderRandomPurpleBouquet() {
+      const svg = document.getElementById("purpleBouquet");
+      if (!svg) return;
+
+      const slots = [
+        { x: 150, y: 120, type: "rosette" },
+        { x: 102, y: 138, type: "tulip" },
+        { x: 198, y: 138, type: "tulip" },
+        { x: 76,  y: 168, type: "daisy" },
+        { x: 224, y: 168, type: "daisy" },
+        { x: 126, y: 162, type: "daisy" },
+        { x: 174, y: 162, type: "daisy" },
+        { x: 150, y: 178, type: "rosette" },
+        { x: 106, y: 188, type: "cosmos" },
+        { x: 194, y: 188, type: "cosmos" },
+        { x: 150, y: 84,  type: "cosmos" }
+      ];
+
+      let bloomsMarkup = "";
+      bloomsMarkup += drawLavenderSpike(62, 168, -28, pickPurple());
+      bloomsMarkup += drawLavenderSpike(238, 168, 28, pickPurple());
+      bloomsMarkup += drawLavenderSpike(118, 128, -12, pickPurple());
+      bloomsMarkup += drawLavenderSpike(182, 128, 12, pickPurple());
+
+      slots.forEach(slot => {
+        const mainColor = pickPurple();
+        const accentColor = pickPurple(mainColor);
+        const rot = Math.floor(Math.random() * 60) - 30;
+        const core = Math.random() > 0.5 ? "#fef08a" : "#f3e8ff";
+
+        if (slot.type === "rosette") {
+          bloomsMarkup += `<circle cx="${slot.x}" cy="${slot.y}" r="28" fill="${mainColor}"/>`;
+          bloomsMarkup += drawPetalBloom(slot.x, slot.y, 24, 6, accentColor, core, rot);
+        } else if (slot.type === "tulip") {
+          bloomsMarkup += `<g transform="translate(${slot.x} ${slot.y}) rotate(${rot * 0.4})">`;
+          bloomsMarkup += `<path d="M-18 8 C-22 -18, -8 -28, 0 -10 C8 -28, 22 -18, 18 8 C16 20, -16 20, -18 8 Z" fill="${mainColor}"/>`;
+          bloomsMarkup += `<path d="M-7 10 C-7 -12, 7 -12, 7 10 Z" fill="${accentColor}"/></g>`;
+        } else if (slot.type === "cosmos") {
+          bloomsMarkup += drawPetalBloom(slot.x, slot.y, 22, 8, mainColor, core, rot);
+        } else {
+          bloomsMarkup += drawPetalBloom(slot.x, slot.y, 20, 5, mainColor, core, rot);
+        }
+      });
+
+      const ribbonColor = pickPurple();
+      const wrapColor = pickPurple(ribbonColor);
+
+      svg.innerHTML = `
+        <path d="M150 185 L98 298 M150 185 L124 304 M150 185 L150 308 M150 185 L176 304 M150 185 L202 298" stroke="#3b7a57" stroke-width="5.5" stroke-linecap="round"/>
+        <ellipse cx="78" cy="212" rx="24" ry="9.5" transform="rotate(-36 78 212)" fill="#4d8b69"/>
+        <ellipse cx="222" cy="212" rx="24" ry="9.5" transform="rotate(36 222 212)" fill="#4d8b69"/>
+        ${bloomsMarkup}
+        <polygon points="86,196 214,196 188,268 112,268" fill="${wrapColor}" opacity="0.9"/>
+        <path d="M114 210 Q150 226 186 210" fill="none" stroke="${ribbonColor}" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="150" cy="219" r="9" fill="#f5d37a"/>
+        <path d="M145 226 L129 252 M155 226 L171 252" stroke="${ribbonColor}" stroke-width="5.5" stroke-linecap="round"/>
+      `;
+    }
+
     function go(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
+
+    renderRandomPurpleBouquet();
   </script>
 </body>
 </html>
