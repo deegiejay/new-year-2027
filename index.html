@@ -103,9 +103,52 @@
     .polaroid {
       background: #faf5ff; color: #22133d; padding: 8px 8px 22px; border-radius: 6px;
       box-shadow: 0 10px 24px rgba(15, 5, 35, 0.45);
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(147, 51, 234, 0.45);
     }
     .polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #e9d5ff; }
     .polaroid p { font-size: 0.8rem; margin-top: 6px; font-family: Georgia, serif; font-style: italic; }
+
+    /* Lightbox / Slide Viewer */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(10, 4, 24, 0.88);
+      backdrop-filter: blur(8px);
+      display: none; place-items: center; padding: 20px;
+    }
+    .lightbox.open { display: grid; animation: fadeIn 0.2s ease; }
+    .lightbox-card {
+      width: 100%; max-width: 560px;
+      background: #231043; border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 0.9rem; color: #e9d5ff;
+    }
+    .lightbox-close {
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.12);
+      color: #fff; width: 34px; height: 34px; border-radius: 999px; cursor: pointer;
+    }
+    .lightbox-stage {
+      position: relative; display: grid; place-items: center;
+      background: #140924; border-radius: 14px; overflow: hidden;
+    }
+    .lightbox-stage img {
+      width: 100%; max-height: 62vh; object-fit: contain; display: block;
+    }
+    .lightbox-caption {
+      margin-top: 12px; font-family: Georgia, serif; font-style: italic;
+      color: var(--gold); font-size: 1rem;
+    }
+    .lightbox-nav {
+      display: flex; justify-content: center; gap: 12px; margin-top: 14px;
+    }
+    .lightbox-nav .btn { margin-top: 0; min-width: 110px; }
 
     /* Flowers & Notes */
     .flower-layout {
@@ -191,9 +234,28 @@
   <!-- 5. Memories -->
   <section id="memories" class="screen">
     <h2 class="script">Our little memories</h2>
+    <p style="font-size:0.85rem;opacity:0.8;margin-top:4px;">Tap any photo to view &amp; slide</p>
     <div class="polaroids" id="polaroidGrid"></div>
     <button class="btn" onclick="go('hub')">← Back</button>
   </section>
+
+  <!-- Lightbox Slide Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer">
+    <div class="lightbox-card" id="lightboxCard">
+      <div class="lightbox-top">
+        <span id="lightboxCounter">1 / 13</span>
+        <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <div class="lightbox-nav">
+        <button class="btn" type="button" onclick="slideMemory(-1)">← Prev</button>
+        <button class="btn" type="button" onclick="slideMemory(1)">Next →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 6. Flowers -->
   <section id="flowers" class="screen">
@@ -262,11 +324,58 @@
       { src: "image.jpg", label: "May 7: Life4Cuts photobooth strips" }
     ];
     const grid = document.getElementById("polaroidGrid");
-    memories.forEach(item => {
+    let currentMemoryIndex = 0;
+
+    memories.forEach((item, index) => {
       const card = document.createElement("div");
       card.className = "polaroid";
       card.innerHTML = `<img src="${item.src}" alt="${item.label}" /><p>${item.label}</p>`;
+      card.addEventListener("click", () => openLightbox(index));
       grid.appendChild(card);
+    });
+
+    function renderLightbox() {
+      const item = memories[currentMemoryIndex];
+      document.getElementById("lightboxImg").src = item.src;
+      document.getElementById("lightboxImg").alt = item.label;
+      document.getElementById("lightboxCaption").textContent = item.label;
+      document.getElementById("lightboxCounter").textContent = `${currentMemoryIndex + 1} / ${memories.length}`;
+    }
+
+    function openLightbox(index) {
+      currentMemoryIndex = index;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function slideMemory(step) {
+      currentMemoryIndex = (currentMemoryIndex + step + memories.length) % memories.length;
+      renderLightbox();
+    }
+
+    const lightboxEl = document.getElementById("lightbox");
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+
+    let touchStartX = 0;
+    lightboxEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightboxEl.addEventListener("touchend", (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 45) slideMemory(deltaX < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") slideMemory(-1);
+      if (e.key === "ArrowRight") slideMemory(1);
     });
 
     const PURPLE_PALETTE = [
